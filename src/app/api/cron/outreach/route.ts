@@ -5,7 +5,9 @@ import { mailEnabled } from "@/lib/mail";
 export const maxDuration = 120;
 
 /**
- * Hourly (vercel.json). Business hours only (9–17 Central, Mon–Fri):
+ * OFF since 2026-12-18 (Winston): not in vercel.json, so nothing calls it. HQ's Outreach page drafts and sends by hand.
+ * To turn it back on, check the hours BEFORE the first query, and schedule it for business hours only.
+ * When it ran: hourly. Business hours only (9–17 Central, Mon–Fri):
  *   · drafts follow-ups for venues whose touch is due (they wait for approval)
  *   · sends up to PER_RUN approved rows, never past DAILY_CAP for the day
  * Auth: Vercel sends Authorization: Bearer ${CRON_SECRET}.

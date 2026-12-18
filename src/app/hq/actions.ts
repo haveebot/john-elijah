@@ -36,6 +36,7 @@ import { setOrderStatus, upsertProduct, getOrder, recordShipment, markShipmentPu
 import { createShipment, purchaseLabel, stripeShippingToAddress, shippoEnabled } from "@/lib/shippo";
 import { sendMail } from "@/lib/mail";
 import { SITE } from "@/lib/site";
+import { revalidatePublic } from "@/lib/revalidate-public";
 import { buildDrafts, dueVenueIds, drain, setQueueStatus, updateQueueRow } from "@/lib/db/outreach-queue";
 import { listVenues } from "@/lib/db/venues";
 import { upsertPlayer, addBookingPlayer, setBookingPlayerPaid, setBookingPlayerRate, removeBookingPlayer, addExpense, removeExpense, setBookingPaid, createRun } from "@/lib/db/finance";
@@ -44,11 +45,6 @@ async function requireOperator(): Promise<string> {
   const who = await getCurrentOperator();
   if (!who) throw new Error("unauthorized");
   return who.name;
-}
-
-const PUBLIC_PATHS = ["/", "/shows", "/music", "/photos", "/band", "/book", "/shop", "/epk", "/shows.ics"];
-function revalidatePublic() {
-  for (const p of PUBLIC_PATHS) revalidatePath(p);
 }
 
 // ── bookings ────────────────────────────────────────────────────────

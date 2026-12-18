@@ -4,7 +4,7 @@ import { SiteNav, SiteFooter, SectionHeading } from "@/components/site-chrome";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { listLiveProducts } from "@/lib/db/commerce";
 
-export const revalidate = 600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 export const metadata = { title: "Merch" };
 
 export default async function ShopPage() {

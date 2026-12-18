@@ -6,7 +6,7 @@ import { getProductBySlug, listLiveProducts } from "@/lib/db/commerce";
 import { stripeEnabled } from "@/lib/stripe";
 import { BuyPanel } from "./buy-panel";
 
-export const revalidate = 600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 
 export async function generateStaticParams() {
   try {

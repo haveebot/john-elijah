@@ -4,7 +4,7 @@ import { ShowRow, ResidencyRow } from "@/components/show-row";
 import { listUpcomingShows, listPastShows, listResidencies } from "@/lib/db/shows";
 import { EventsJsonLd } from "@/components/json-ld";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 export const metadata = { title: "Shows" };
 
 export default async function ShowsPage() {

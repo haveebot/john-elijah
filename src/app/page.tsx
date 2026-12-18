@@ -13,7 +13,7 @@ import { listLiveProducts } from "@/lib/db/commerce";
 import { listFeaturedVideos } from "@/lib/db/videos";
 import { VideoEmbed } from "@/components/video-embed";
 
-export const revalidate = 3600; // static, refreshed hourly, no per-request DB
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 
 export default async function HomePage() {
   const [shows, residencies, releases, hero, featured, configs, products, videos] = await Promise.all([

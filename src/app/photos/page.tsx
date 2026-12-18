@@ -3,7 +3,7 @@ import { SiteNav, SiteFooter, SectionHeading } from "@/components/site-chrome";
 import { listPublicAssets } from "@/lib/db/gallery";
 import { SITE } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 export const metadata = { title: "Photos" };
 
 export default async function PhotosPage() {

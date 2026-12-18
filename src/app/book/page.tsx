@@ -3,7 +3,7 @@ import { listConfigurations, listTravelBands } from "@/lib/db/bookings";
 import { SITE } from "@/lib/site";
 import { BookingForm } from "./booking-form";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 export const metadata = { title: "Book the band" };
 
 const DEPOSIT_NOTES: Record<string, string> = {

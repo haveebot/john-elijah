@@ -11,7 +11,7 @@ import { listFeaturedVideos } from "@/lib/db/videos";
 import { listUpcomingShows } from "@/lib/db/shows";
 import { PrintButton } from "./print-button";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 export const metadata = {
   title: "Electronic press kit",
   description: `${SITE.bandName}, EPK: bio, photos, stage plots, tech rider, music, video, and booking for talent buyers.`,

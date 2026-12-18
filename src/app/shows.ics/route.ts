@@ -1,7 +1,7 @@
 import { listUpcomingShows } from "@/lib/db/shows";
 import { SITE } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 
 /**
  * iCalendar feed of upcoming public shows — subscribe from Google/Apple

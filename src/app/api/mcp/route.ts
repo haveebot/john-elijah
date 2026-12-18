@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth/require";
+import { revalidatePublic } from "@/lib/revalidate-public";
 import {
   listBookings,
   getBooking,
@@ -113,8 +114,8 @@ async function callTool(name: string, args: Json): Promise<unknown> {
       return listConfigurations();
     case "list_shows":
       return args.upcoming_only ? listUpcomingShows(100) : listAllShows();
-    case "add_show":
-      return upsertShow({
+    case "add_show": {
+      const show = await upsertShow({
         date: String(args.date),
         venue_name: String(args.venue_name).slice(0, 200),
         city: String(args.city ?? "").slice(0, 120),
@@ -124,12 +125,17 @@ async function callTool(name: string, args: Json): Promise<unknown> {
         kind: String(args.kind ?? "club").slice(0, 20),
         is_public: args.is_public !== false,
       });
+      revalidatePublic();
+      return show;
+    }
     case "list_residencies":
       return listResidencies(false);
     case "list_releases":
       return listReleases(false);
     case "update_release_story":
-      return (await updateReleaseStory(String(args.slug), String(args.story ?? "").slice(0, 8000))) ? { ok: true } : { error: "not-found" };
+      if (!(await updateReleaseStory(String(args.slug), String(args.story ?? "").slice(0, 8000)))) return { error: "not-found" };
+      revalidatePublic();
+      return { ok: true };
     case "list_band":
       return listBandMembers(false);
     case "list_press":
@@ -143,6 +149,7 @@ async function callTool(name: string, args: Json): Promise<unknown> {
         credit: typeof args.credit === "string" ? args.credit.slice(0, 120) : undefined,
         featured: typeof args.featured === "boolean" ? args.featured : undefined,
       });
+      revalidatePublic();
       return { ok: true };
     case "list_products":
       return listAllProducts();

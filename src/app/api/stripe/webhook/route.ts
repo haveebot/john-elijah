@@ -4,6 +4,7 @@ import { getStripe, stripeEnabled, webhookSecret } from "@/lib/stripe";
 import { recordOrder } from "@/lib/db/commerce";
 import { updateBooking, addBookingEvent, getBooking } from "@/lib/db/bookings";
 import { query } from "@/lib/db/client";
+import { revalidatePublic } from "@/lib/revalidate-public";
 
 /**
  * Stripe webhook — two kinds of Checkout session:
@@ -53,6 +54,7 @@ export async function POST(request: Request) {
       amount_cents: session.amount_total ?? 0,
       items: [{ variant_id: Number.isInteger(variantId) ? variantId : null, qty: 1, unit_cents: session.amount_total ?? 0 }],
     });
+    revalidatePublic(); // the stock moved: the shop shows it now, not at the page's next daily refresh
   }
 
   return NextResponse.json({ received: true });

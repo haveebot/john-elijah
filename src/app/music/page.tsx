@@ -5,7 +5,7 @@ import { listVideos } from "@/lib/db/videos";
 import { VideoEmbed } from "@/components/video-embed";
 import { SITE } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // once a day; a change in HQ shows at once (lib/revalidate-public.ts)
 export const metadata = { title: "Music" };
 
 function fmt(ms: number | null): string {

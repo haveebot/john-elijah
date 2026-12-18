@@ -16,7 +16,7 @@ export default async function HqOutreach({ searchParams }: { searchParams: Promi
       <p className="label">Outreach</p>
       <h1 className="wordmark mt-2 text-4xl">Batch mode</h1>
       <p className="mt-2 text-sm text-ink-dim">
-        Build drafts for a slice of the map, read them, approve the ones you like, and the sender paces them out from booking@: six an hour in business hours, forty a day. Follow-ups draft themselves when a touch comes due and wait here for your approval.
+        Build drafts for a slice of the map, read them, approve the ones you like, then send them from booking@ with the button below, up to forty a day. Nothing sends or drafts on its own.
       </p>
       {sp.result ? <p className="mt-3 rounded border border-brass/40 bg-canvas-raised px-4 py-2 text-sm text-ink">{decodeURIComponent(sp.result)}</p> : null}
 
@@ -36,7 +36,7 @@ export default async function HqOutreach({ searchParams }: { searchParams: Promi
         <div className="rounded-lg border border-canvas-edge/60 bg-canvas-raised p-5">
           <p className="label mb-3">The sender</p>
           <p className="text-sm text-ink-dim">Sent today: <span className="text-ink">{today}</span> / 40 · Drafts {counts.draft ?? 0} · Approved {counts.approved ?? 0} · Sent {counts.sent ?? 0} · Failed {counts.failed ?? 0}</p>
-          <p className="mt-1 text-xs text-ink-faint">{mailEnabled() ? "Mail connected. Cron drains approved rows hourly, 9–5 Central, weekdays." : "Mail isn't connected; nothing sends."}</p>
+          <p className="mt-1 text-xs text-ink-faint">{mailEnabled() ? "Mail connected. Approved rows go when you press Send." : "Mail isn't connected; nothing sends."}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <form action={actionSendNext}><input type="hidden" name="n" value="10" /><button type="submit" disabled={!mailEnabled() || !(counts.approved)} className="btn btn-brass btn-sm disabled:opacity-40">Send next 10 now</button></form>
             <form action={actionDraftDue}><button type="submit" className="btn btn-ghost btn-sm">Draft due follow-ups</button></form>
